@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平台跳跃游戏</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden;
+        }
+        #gameContainer {
+            position: relative;
+            border: 4px solid #0f3460;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 200, 255, 0.2);
+        }
+        canvas {
+            display: block;
+            background: #0a0a0a;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-size: 18px;
+            text-shadow: 0 0 5px #000;
+        }
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+        }
+        .hidden { display: none !important; }
+        h1 { font-size: 48px; color: #00d9ff; margin-bottom: 20px; }
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: linear-gradient(180deg, #00d9ff, #0099cc);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+        .controls { margin-top: 20px; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui">
+            <div>分数: <span id="score">0</span></div>
+            <div>生命: <span id="lives">3</span></div>
+        </div>
+        <div id="startScreen">
+            <h1>平台跳跃</h1>
+            <button onclick="game.start()">开始游戏</button>
+            <div class="controls">← → 移动 | 空格 跳跃</div>
+        </div>
+        <div id="gameOverScreen" class="hidden">
+            <h1>游戏结束</h1>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <button onclick="game.restart()">重新开始</button>
+        </div>
+    </div>
+    <script src="player.js"></script>
+    <script src="level.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
