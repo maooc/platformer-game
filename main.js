@@ -51,14 +51,17 @@ class Game {
         this.player.update(this.keys, this.level.platforms, this.level.enemies);
         this.level.updateEnemies();
 
-        if (this.level.checkCoinCollision(this.player)) {
-            this.score += 100;
-        }
+        const onCoinCollected = (points) => {
+            this.score += points;
+            this.updateUI();
+        };
+        this.level.checkCoinCollision(this.player, onCoinCollected);
 
         if (this.level.checkEnemyCollision(this.player)) {
             if (this.player.takeDamage()) {
                 this.player.y = 100;
                 this.player.velocityY = 0;
+                this.updateUI();
             }
         }
 
@@ -67,15 +70,16 @@ class Game {
             return;
         }
 
-        if (this.level.checkExitCollision(this.player)) {
-            this.score += 500;
+        const onExitReached = (points) => {
+            this.score += points;
+            this.updateUI();
+        };
+        if (this.level.checkExitCollision(this.player, onExitReached)) {
             this.level.generate(this.level.currentLevel + 1);
             this.player.x = 100;
             this.player.y = 450;
             this.player.velocityY = 0;
         }
-
-        this.updateUI();
     }
 
     draw() {

@@ -89,7 +89,8 @@ class Level {
         }
     }
 
-    checkCoinCollision(player) {
+    checkCoinCollision(player, onCoinCollected) {
+        let collectedCount = 0;
         for (const coin of this.coins) {
             if (!coin.collected) {
                 const dx = (player.x + player.width / 2) - coin.x;
@@ -98,11 +99,14 @@ class Level {
                 
                 if (distance < coin.radius + player.width / 2) {
                     coin.collected = true;
-                    return true;
+                    collectedCount++;
+                    if (onCoinCollected) {
+                        onCoinCollected(100);
+                    }
                 }
             }
         }
-        return false;
+        return collectedCount;
     }
 
     checkEnemyCollision(player) {
@@ -117,11 +121,17 @@ class Level {
         return false;
     }
 
-    checkExitCollision(player) {
-        return player.x < this.exit.x + this.exit.width &&
+    checkExitCollision(player, onExitReached) {
+        const isColliding = player.x < this.exit.x + this.exit.width &&
                player.x + player.width > this.exit.x &&
                player.y < this.exit.y + this.exit.height &&
                player.y + player.height > this.exit.y;
+        
+        if (isColliding && onExitReached) {
+            onExitReached(500);
+        }
+        
+        return isColliding;
     }
 
     drawPlatforms(ctx) {

@@ -67,25 +67,32 @@ class Player {
 
     checkHorizontalCollision(platforms) {
         for (const platform of platforms) {
-            if (this.intersects(platform)) {
-                if (this.velocityX > 0) {
+            if (this.isColliding(platform)) {
+                const overlapLeft = (this.x + this.width) - platform.x;
+                const overlapRight = (platform.x + platform.width) - this.x;
+                
+                if (this.velocityX > 0 && overlapLeft < overlapRight) {
                     this.x = platform.x - this.width;
-                } else if (this.velocityX < 0) {
+                    this.velocityX = 0;
+                } else if (this.velocityX < 0 && overlapRight < overlapLeft) {
                     this.x = platform.x + platform.width;
+                    this.velocityX = 0;
                 }
-                this.velocityX = 0;
             }
         }
     }
 
     checkVerticalCollision(platforms) {
         for (const platform of platforms) {
-            if (this.intersects(platform)) {
-                if (this.velocityY > 0) {
+            if (this.isColliding(platform)) {
+                const overlapTop = (this.y + this.height) - platform.y;
+                const overlapBottom = (platform.y + platform.height) - this.y;
+                
+                if (this.velocityY > 0 && overlapTop < overlapBottom) {
                     this.y = platform.y - this.height;
                     this.velocityY = 0;
                     this.grounded = true;
-                } else if (this.velocityY < 0) {
+                } else if (this.velocityY < 0 && overlapBottom < overlapTop) {
                     this.y = platform.y + platform.height;
                     this.velocityY = 0;
                 }
@@ -93,7 +100,7 @@ class Player {
         }
     }
 
-    intersects(rect) {
+    isColliding(rect) {
         return this.x < rect.x + rect.width &&
                this.x + this.width > rect.x &&
                this.y < rect.y + rect.height &&
