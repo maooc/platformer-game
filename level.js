@@ -90,6 +90,7 @@ class Level {
     }
 
     checkCoinCollision(player) {
+        let collectedCount = 0;
         for (const coin of this.coins) {
             if (!coin.collected) {
                 const dx = (player.x + player.width / 2) - coin.x;
@@ -98,11 +99,11 @@ class Level {
                 
                 if (distance < coin.radius + player.width / 2) {
                     coin.collected = true;
-                    return true;
+                    collectedCount++;
                 }
             }
         }
-        return false;
+        return collectedCount;
     }
 
     checkEnemyCollision(player) {

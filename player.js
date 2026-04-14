@@ -82,12 +82,22 @@ class Player {
         for (const platform of platforms) {
             if (this.intersects(platform)) {
                 if (this.velocityY > 0) {
-                    this.y = platform.y - this.height;
-                    this.velocityY = 0;
-                    this.grounded = true;
+                    const playerBottom = this.y + this.height;
+                    const platformTop = platform.y;
+                    const overlap = playerBottom - platformTop;
+                    if (overlap < 20 && this.x + this.width > platform.x + 5 && this.x < platform.x + platform.width - 5) {
+                        this.y = platform.y - this.height;
+                        this.velocityY = 0;
+                        this.grounded = true;
+                    }
                 } else if (this.velocityY < 0) {
-                    this.y = platform.y + platform.height;
-                    this.velocityY = 0;
+                    const playerTop = this.y;
+                    const platformBottom = platform.y + platform.height;
+                    const overlap = platformBottom - playerTop;
+                    if (overlap < 20) {
+                        this.y = platform.y + platform.height;
+                        this.velocityY = 0;
+                    }
                 }
             }
         }
