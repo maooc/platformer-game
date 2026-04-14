@@ -51,9 +51,8 @@ class Game {
         this.player.update(this.keys, this.level.platforms, this.level.enemies);
         this.level.updateEnemies();
 
-        if (this.level.checkCoinCollision(this.player)) {
-            this.score += 100;
-        }
+        const coinsCollected = this.level.checkCoinCollision(this.player);
+        this.score += coinsCollected * 100;
 
         if (this.level.checkEnemyCollision(this.player)) {
             if (this.player.takeDamage()) {

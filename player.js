@@ -82,9 +82,15 @@ class Player {
         for (const platform of platforms) {
             if (this.intersects(platform)) {
                 if (this.velocityY > 0) {
-                    this.y = platform.y - this.height;
-                    this.velocityY = 0;
-                    this.grounded = true;
+                    const overlapLeft = Math.max(this.x, platform.x);
+                    const overlapRight = Math.min(this.x + this.width, platform.x + platform.width);
+                    const overlapWidth = overlapRight - overlapLeft;
+                    
+                    if (overlapWidth > this.width * 0.3) {
+                        this.y = platform.y - this.height;
+                        this.velocityY = 0;
+                        this.grounded = true;
+                    }
                 } else if (this.velocityY < 0) {
                     this.y = platform.y + platform.height;
                     this.velocityY = 0;
